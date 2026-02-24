@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>องค์ประกอบที่ 7 : แบบและเกณฑ์การประเมิน | ว23102 วิทยาศาสตร์</title>
+  <style>
+    :root{
+      /* โทน “เขียวปีกแมลงทับ + พาสเทล” ให้เข้ากับหน้าองค์ประกอบที่ 6 */
+      --bg1:#071b16;
+      --bg2:#0b2a22;
+      --card:#0f3a30cc;
+      --card2:#0b2e26cc;
+      --ink:#eafff6;
+      --muted:#c9f2e3;
+      --accent:#4ef0c6;
+      --accent2:#7dd3fc;
+      --warn:#fbbf24;
+      --good:#34d399;
+      --line:#2c6f60;
+      --shadow: 0 18px 40px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius2: 14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+      --sans: "TH Sarabun New","Sarabun","Noto Sans Thai","Tahoma","Segoe UI",system-ui,sans-serif;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(78,240,198,.20), transparent 60%),
+        radial-gradient(1000px 600px at 90% 15%, rgba(125,211,252,.18), transparent 55%),
+        radial-gradient(900px 700px at 30% 90%, rgba(52,211,153,.14), transparent 55%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+    }
+    a{color:var(--accent); text-decoration:none}
+    a:hover{text-decoration:underline}
+    header{
+      padding:28px 16px 18px;
+      max-width:1180px;
+      margin:0 auto;
+    }
+    .badge{
+      display:inline-flex; gap:10px; align-items:center;
+      padding:10px 14px;
+      border:1px solid rgba(78,240,198,.35);
+      background:linear-gradient(135deg, rgba(15,58,48,.75), rgba(11,46,38,.55));
+      border-radius:999px;
+      box-shadow: 0 10px 22px rgba(0,0,0,.22);
+      backdrop-filter: blur(8px);
+      font-size:15px;
+      color:var(--muted);
+    }
+    .badge b{color:var(--ink)}
+    h1{
+      margin:14px 0 10px;
+      font-size:34px;
+      letter-spacing:.2px;
+      line-height:1.15;
+    }
+    .sub{
+      margin:0;
+      color:var(--muted);
+      font-size:18px;
+      line-height:1.6;
+    }
+    main{
+      max-width:1180px;
+      margin:0 auto;
+      padding:0 16px 44px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap:16px;
+      align-items:start;
+    }
+    @media (max-width: 980px){
+      .grid{grid-template-columns:1fr}
+      h1{font-size:30px}
+    }
+    .card{
+      background:linear-gradient(180deg, var(--card), var(--card2));
+      border:1px solid rgba(78,240,198,.18);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:16px;
+      backdrop-filter: blur(10px);
+    }
+    .card h2{
+      margin:0 0 10px;
+      font-size:22px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .pill{
+      display:inline-block;
+      padding:4px 10px;
+      border-radius:999px;
+      border:1px solid rgba(125,211,252,.35);
+      background:rgba(125,211,252,.10);
+      color:#e7f7ff;
+      font-size:13px;
+      white-space:nowrap;
+    }
+    .note{
+      padding:12px 12px;
+      border-radius:14px;
+      background:rgba(78,240,198,.08);
+      border:1px dashed rgba(78,240,198,.35);
+      color:var(--muted);
+      line-height:1.65;
+    }
+    .warn{
+      background:rgba(251,191,36,.08);
+      border:1px dashed rgba(251,191,36,.45);
+      color:#fff3cf;
+    }
+    .ok{
+      background:rgba(52,211,153,.08);
+      border:1px dashed rgba(52,211,153,.45);
+      color:#eafff6;
+    }
+    .list{
+      margin:10px 0 0;
+      padding-left:18px;
+      color:var(--muted);
+      line-height:1.75;
+    }
+    .toc a{
+      display:block;
+      padding:10px 12px;
+      margin:8px 0;
+      border-radius:12px;
+      border:1px solid rgba(78,240,198,.16);
+      background:rgba(255,255,255,.04);
+    }
+    .toc a:hover{
+      background:rgba(78,240,198,.08);
+      border-color:rgba(78,240,198,.35);
+    }
+    .kpi{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:10px;
+    }
+    .chip{
+      border:1px solid rgba(78,240,198,.24);
+      background:rgba(78,240,198,.08);
+      color:#dffff6;
+      padding:8px 10px;
+      border-radius:999px;
+      font-size:14px;
+      white-space:nowrap;
+    }
+    .chip2{
+      border:1px solid rgba(125,211,252,.24);
+      background:rgba(125,211,252,.08);
+      color:#e7f7ff;
+      padding:8px 10px;
+      border-radius:999px;
+      font-size:14px;
+      white-space:nowrap;
+    }
+    table{
+      width:100%;
+      border-collapse:separate;
+      border-spacing:0;
+      overflow:hidden;
+      border-radius:14px;
+      border:1px solid rgba(78,240,198,.20);
+      background:rgba(255,255,255,.03);
+    }
+    th, td{
+      padding:10px 10px;
+      border-bottom:1px solid rgba(78,240,198,.14);
+      vertical-align:top;
+      color:var(--muted);
+      font-size:16px;
+    }
+    th{
+      text-align:left;
+      color:var(--ink);
+      background:rgba(78,240,198,.08);
+      font-weight:800;
+    }
+    tr:last-child td{border-bottom:none}
+    details{
+      border:1px solid rgba(78,240,198,.18);
+      background:rgba(0,0,0,.14);
+      border-radius:14px;
+      padding:10px 12px;
+      margin:10px 0;
+    }
+    details[open]{
+      background:rgba(78,240,198,.06);
+      border-color:rgba(78,240,198,.35);
+    }
+    summary{
+      cursor:pointer;
+      color:var(--ink);
+      font-weight:900;
+      list-style:none;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    summary::-webkit-details-marker{display:none}
+    .tag{
+      font-family:var(--mono);
+      font-size:12px;
+      padding:2px 8px;
+      border-radius:999px;
+      border:1px solid rgba(125,211,252,.35);
+      background:rgba(125,211,252,.10);
+      color:#e9f7ff;
+      white-space:nowrap;
+    }
+    .mono{font-family:var(--mono)}
+    .hr{
+      height:1px;
+      background:linear-gradient(90deg, transparent, rgba(78,240,198,.45), transparent);
+      margin:14px 0;
+    }
+    footer{
+      max-width:1180px;
+      margin:0 auto;
+      padding:0 16px 28px;
+      color:rgba(234,255,246,.70);
+      font-size:14px;
+      line-height:1.6;
+    }
+  </style>
+</head>
+
+<body>
+  <header id="top">
+    <div class="badge">
+      <span class="mono">ว23102</span>
+      <span>วิทยาศาสตร์ ม.3 | ภาคเรียนที่ 2/2568</span>
+      <b>60 ชั่วโมง/ภาคเรียน</b>
+    </div>
+    <h1>องค์ประกอบที่ 7 : แบบและเกณฑ์การประเมิน</h1>
+    <p class="sub">
+      รายวิชา <b>ว23102 วิทยาศาสตร์</b> ชั้นมัธยมศึกษาปีที่ 3 ภาคเรียนที่ 2 ปีการศึกษา 2568<br/>
+      เวลาเรียน <b>60 ชั่วโมง</b> | โรงเรียน <b>พระปริยัติธรรมแผนกสามัญศึกษา เขต 1</b>
+    </p>
+  </header>
+
+  <main class="grid">
+    <!-- LEFT -->
+    <section class="card">
+      <h2>ภาพรวมองค์ประกอบที่ 7 <span class="pill">Assessment</span> <span class="pill">K–P–A</span></h2>
+
+      <div class="note ok">
+        <b>ปรับให้ถูกต้องแล้ว:</b> ข้อความ “เวลาเรียน 40 ชั่วโมง” แก้เป็น <b>60 ชั่วโมง/ภาคเรียน</b> และจัดโครงสร้างคะแนนให้สอดคล้องกับหน่วย 5–8 + STEM Integrated Project (6 ชม.) โดย <b>ไม่เพิ่มคะแนนรวม</b>
+      </div>
+
+      <div class="kpi">
+        <span class="chip">Assessment for Learning (เพื่อพัฒนา)</span>
+        <span class="chip">Assessment of Learning (เพื่อสรุปผล)</span>
+        <span class="chip2">K: ความรู้</span>
+        <span class="chip2">P: ทักษะกระบวนการ</span>
+        <span class="chip2">A: คุณลักษณะ</span>
+      </div>
+
+      <div class="hr"></div>
+
+      <!-- 7.1 -->
+      <section id="sec-71">
+        <h2>7.1 หลักการและแนวคิดการประเมินผลรายวิชา <span class="pill">แนวคิด</span></h2>
+        <div class="note">
+          การประเมินผลรายวิชานี้ใช้แนวคิด <b>การประเมินเพื่อพัฒนา (Assessment for Learning)</b> ควบคู่กับ
+          <b>การประเมินเพื่อสรุปผล (Assessment of Learning)</b> โดยมุ่งประเมิน 3 ด้านหลัก (K–P–A) ดังนี้
+        </div>
+        <ul class="list">
+          <li><b>K (Knowledge)</b> ความรู้ความเข้าใจแนวคิดวิทยาศาสตร์ และการใช้ศัพท์/หลักการได้ถูกต้อง</li>
+          <li><b>P (Process Skill)</b> ทักษะการคำนวณ วิเคราะห์ วาดแผนภาพ ทดลอง และออกแบบตามกระบวนการ STEM/EDP</li>
+          <li><b>A (Attitude)</b> คุณลักษณะอันพึงประสงค์ เช่น ความรับผิดชอบ วินัย ความร่วมมือ ความซื่อสัตย์ทางวิชาการ</li>
+        </ul>
+
+        <div class="hr"></div>
+
+        <h3 style="margin:0 0 8px; font-size:18px;">เครื่องมือที่ใช้ในการประเมิน</h3>
+        <ul class="list">
+          <li>แบบทดสอบ (ปรนัย–อัตนัย)</li>
+          <li>ใบงาน / แบบฝึกหัด / ผังความคิด</li>
+          <li>การประเมินชิ้นงาน/การปฏิบัติ</li>
+          <li>การประเมิน STEM Integrated Project (บูรณาการในคะแนนหน่วยเดิม)</li>
+          <li>แบบสังเกตพฤติกรรม/คุณลักษณะ</li>
+        </ul>
+      </section>
+
+      <div class="hr"></div>
+
+      <!-- 7.2 -->
+      <section id="sec-72">
+        <h2>7.2 โครงสร้างคะแนนรวมรายวิชา (100 คะแนน) <span class="pill">โครงสร้าง</span></h2>
+        <table>
+          <thead>
+            <tr><th>รายการ</th><th style="width:160px">คะแนน</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>คะแนนระหว่างเรียน</b></td><td><b>70</b></td></tr>
+            <tr><td><b>สอบปลายภาค</b></td><td><b>20</b></td></tr>
+            <tr><td><b>คุณลักษณะอันพึงประสงค์</b></td><td><b>10</b></td></tr>
+            <tr><td><b>รวมทั้งสิ้น</b></td><td><b>100</b></td></tr>
+          </tbody>
+        </table>
+        <div class="note warn" style="margin-top:12px">
+          <b>หมายเหตุ:</b> STEM Integrated Project ใช้เวลาเรียน 6 ชั่วโมงภายใน 60 ชั่วโมงของรายวิชา
+          และ <b>นับคะแนนแบบ “บูรณาการ”</b> อยู่ในหน่วยเดิมตามรายการประเมินที่กำหนด (ไม่เพิ่มคะแนนรวม)
+        </div>
+      </section>
+
+      <div class="hr"></div>
+
+      <!-- 7.3 -->
+      <section id="sec-73">
+        <h2>7.3 รายละเอียดคะแนนระหว่างเรียน (70 คะแนน) <span class="pill">หน่วย 5–8 + กลางภาค</span></h2>
+
+        <details open>
+          <summary>🔹 หน่วยที่ 5 ไฟฟ้าและอิเล็กทรอนิกส์ <span class="tag">20 คะแนน</span></summary>
+          <table style="margin-top:10px">
+            <thead><tr><th>รายการ</th><th style="width:160px">คะแนน</th></tr></thead>
+            <tbody>
+              <tr><td>ใบงานกฎของโอห์ม</td><td>5</td></tr>
+              <tr><td>ใบงานวิเคราะห์ค่าไฟฟ้า</td><td>5</td></tr>
+              <tr><td>แบบทดสอบย่อย</td><td>5</td></tr>
+              <tr><td><b>STEM:</b> วงจรไฟฟ้าประหยัดพลังงาน <span class="pill">บูรณาการ</span></td><td>5</td></tr>
+              <tr><td><b>รวม</b></td><td><b>20</b></td></tr>
+            </tbody>
+          </table>
+        </details>
+
+        <details>
+          <summary>🔹 หน่วยที่ 6 คลื่น <span class="tag">15 คะแนน</span></summary>
+          <table style="margin-top:10px">
+            <thead><tr><th>รายการ</th><th style="width:160px">คะแนน</th></tr></thead>
+            <tbody>
+              <tr><td>ใบงานวิเคราะห์กราฟคลื่น</td><td>5</td></tr>
+              <tr><td>แบบฝึกคำนวณ v = fλ</td><td>5</td></tr>
+              <tr><td>ผังความคิดสเปกตรัม/ผลกระทบ</td><td>5</td></tr>
+              <tr><td><b>รวม</b></td><td><b>15</b></td></tr>
+            </tbody>
+          </table>
+        </details>
+
+        <details>
+          <summary>🔹 หน่วยที่ 7 แสงและการมองเห็น <span class="tag">15 คะแนน</span></summary>
+          <table style="margin-top:10px">
+            <thead><tr><th>รายการ</th><th style="width:160px">คะแนน</th></tr></thead>
+            <tbody>
+              <tr><td>ใบงานวาดแผนภาพเลนส์</td><td>5</td></tr>
+              <tr><td>แบบทดสอบย่อย</td><td>5</td></tr>
+              <tr><td>กิจกรรมวิเคราะห์สุขภาพสายตา/พฤติกรรม</td><td>5</td></tr>
+              <tr><td><b>รวม</b></td><td><b>15</b></td></tr>
+            </tbody>
+          </table>
+        </details>
+
+        <details>
+          <summary>🔹 หน่วยที่ 8 ระบบสุริยะและเทคโนโลยีอวกาศ <span class="tag">10 คะแนน</span></summary>
+          <table style="margin-top:10px">
+            <thead><tr><th>รายการ</th><th style="width:160px">คะแนน</th></tr></thead>
+            <tbody>
+              <tr><td>ใบงานแบบจำลองฤดูกาล</td><td>5</td></tr>
+              <tr><td>วิเคราะห์กรณีศึกษา GPS</td><td>5</td></tr>
+              <tr><td><b>รวม</b></td><td><b>10</b></td></tr>
+            </tbody>
+          </table>
+        </details>
+
+        <details open>
+          <summary>🔹 สอบกลางภาค (หน่วย 5–6) <span class="tag">10 คะแนน</span></summary>
+          <div class="note" style="margin-top:10px">
+            สอบกลางภาคครอบคลุมสาระหน่วย 5–6 และ <b>นับรวมอยู่ใน 70 คะแนนระหว่างเรียน</b> ตามโครงสร้างรายวิชา
+          </div>
+        </details>
+
+        <div class="note ok" style="margin-top:12px">
+          <b>ตรวจยอดรวม:</b> หน่วย 5 (20) + หน่วย 6 (15) + หน่วย 7 (15) + หน่วย 8 (10) + กลางภาค (10) = <b>70 คะแนน</b>
+        </div>
+      </section>
+
+      <div class="hr"></div>
+
+      <!-- 7.4 -->
+      <section id="sec-74">
+        <h2>7.4 คะแนนสอบปลายภาค (20 คะแนน) <span class="pill">หน่วย 7–8</span></h2>
+        <div class="note">
+          สอบปลายภาคครอบคลุมสาระหน่วย <b>7–8</b> เพื่อสรุปผลความรู้และทักษะวิเคราะห์/คำนวณ โดยจัดข้อสอบเป็น 2 ส่วน
+        </div>
+        <table style="margin-top:10px">
+          <thead><tr><th>ประเภทข้อสอบ</th><th style="width:160px">สัดส่วนคะแนน</th></tr></thead>
+          <tbody>
+            <tr><td>ปรนัย</td><td>10</td></tr>
+            <tr><td>อัตนัยวิเคราะห์/คำนวณ</td><td>10</td></tr>
+            <tr><td><b>รวม</b></td><td><b>20</b></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="hr"></div>
+
+      <!-- 7.5 -->
+      <section id="sec-75">
+        <h2>7.5 คะแนนคุณลักษณะอันพึงประสงค์ (10 คะแนน) <span class="pill">A</span></h2>
+        <table>
+          <thead><tr><th>รายการประเมิน</th><th style="width:160px">คะแนน</th></tr></thead>
+          <tbody>
+            <tr><td>ความรับผิดชอบ</td><td>3</td></tr>
+            <tr><td>ความมีวินัย</td><td>3</td></tr>
+            <tr><td>ความร่วมมือ</td><td>2</td></tr>
+            <tr><td>ความซื่อสัตย์</td><td>2</td></tr>
+            <tr><td><b>รวม</b></td><td><b>10</b></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="hr"></div>
+
+      <!-- 7.6 -->
+      <section id="sec-76">
+        <h2>7.6 เกณฑ์ระดับผลการเรียน <span class="pill">Grade Criteria</span></h2>
+        <table>
+          <thead><tr><th>ร้อยละ</th><th>ระดับคุณภาพ</th></tr></thead>
+          <tbody>
+            <tr><td>80–100</td><td><b>Excellent</b></td></tr>
+            <tr><td>70–79</td><td><b>Very Good</b></td></tr>
+            <tr><td>60–69</td><td><b>Good</b></td></tr>
+            <tr><td>50–59</td><td><b>Fair</b></td></tr>
+            <tr><td>ต่ำกว่า 50</td><td><b>Poor</b></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="hr"></div>
+
+      <!-- 7.7-7.9 -->
+      <section id="sec-779">
+        <h2>7.7–7.9 รูบริก K–P–A (ภาพรวม) <span class="pill">Rubrics</span></h2>
+
+        <details open>
+          <summary>7.7 รูบริกการประเมินด้านความรู้ (K) <span class="tag">Knowledge</span></summary>
+          <table style="margin-top:10px">
+            <thead><tr><th>ระดับ</th><th>คำอธิบาย</th></tr></thead>
+            <tbody>
+              <tr><td><b>Excellent</b></td><td>อธิบายถูกต้องครบถ้วน ใช้ศัพท์วิทยาศาสตร์แม่นยำ เชื่อมโยงแนวคิดได้</td></tr>
+              <tr><td><b>Very Good</b></td><td>อธิบายถูกต้องเกือบครบ ขาดรายละเอียดเล็กน้อย</td></tr>
+              <tr><td><b>Good</b></td><td>เข้าใจแนวคิดหลัก อธิบายได้ระดับพื้นฐาน</td></tr>
+              <tr><td><b>Fair</b></td><td>เข้าใจบางส่วน ยังสับสนบางประเด็น</td></tr>
+              <tr><td><b>Poor</b></td><td>เข้าใจคลาดเคลื่อน อธิบายผิดเป็นส่วนใหญ่</td></tr>
+            </tbody>
+          </table>
+        </details>
+
+        <details>
+          <summary>7.8 รูบริกการประเมินด้านทักษะ (P) <span class="tag">Process</span></summary>
+          <table style="margin-top:10px">
+            <thead><tr><th>ระดับ</th><th>คำอธิบาย</th></tr></thead>
+            <tbody>
+              <tr><td><b>Excellent</b></td><td>คำนวณครบขั้นตอน วิเคราะห์ชัดเจน ตรวจหน่วย/หลักฐานได้ มีเหตุผลเป็นระบบ</td></tr>
+              <tr><td><b>Very Good</b></td><td>ทำได้ดี ผิดเล็กน้อย 1–2 จุด แต่ยังแสดงเหตุผลค่อนข้างชัด</td></tr>
+              <tr><td><b>Good</b></td><td>ทำได้บางส่วน ขั้นตอนยังไม่ครบ หรืออธิบายเหตุผลได้ไม่ชัด</td></tr>
+              <tr><td><b>Fair</b></td><td>ขาดขั้นตอนหลายจุด วิเคราะห์ไม่ครบ</td></tr>
+              <tr><td><b>Poor</b></td><td>ไม่สามารถวิเคราะห์/คำนวณได้ หรือทำผิดส่วนใหญ่</td></tr>
+            </tbody>
+          </table>
+        </details>
+
+        <details>
+          <summary>7.9 รูบริกด้านคุณลักษณะ (A) <span class="tag">Attitude</span></summary>
+          <table style="margin-top:10px">
+            <thead><tr><th>ระดับ</th><th>คำอธิบาย</th></tr></thead>
+            <tbody>
+              <tr><td><b>Excellent</b></td><td>รับผิดชอบสูง ทำงานร่วมมือดีมาก ซื่อสัตย์ทางวิชาการ มีวินัยสม่ำเสมอ</td></tr>
+              <tr><td><b>Very Good</b></td><td>ปฏิบัติดี ทำงานร่วมได้ดี</td></tr>
+              <tr><td><b>Good</b></td><td>ปฏิบัติตามได้ระดับปกติ ยังต้องเตือนบ้าง</td></tr>
+              <tr><td><b>Fair</b></td><td>ต้องเตือนบ่อย ความสม่ำเสมอยังต่ำ</td></tr>
+              <tr><td><b>Poor</b></td><td>ขาดความรับผิดชอบ ไม่ร่วมกิจกรรม หรือรบกวนการเรียน</td></tr>
+            </tbody>
+          </table>
+        </details>
+      </section>
+
+      <div class="hr"></div>
+
+      <!-- 7.10 STEM Rubrics -->
+      <section id="sec-710">
+        <h2>7.10 รูบริกประเมิน STEM (เชื่อม K–P–A) <span class="pill">STEM</span></h2>
+
+        <details open>
+          <summary>🔷 STEM 1 : วงจรไฟฟ้าประหยัดพลังงาน <span class="tag">หน่วย 5</span></summary>
+          <table style="margin-top:10px">
+            <thead>
+              <tr>
+                <th style="width:110px">ด้าน</th>
+                <th>Excellent</th>
+                <th>Very Good</th>
+                <th>Good</th>
+                <th>Fair</th>
+                <th>Poor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>K</b></td>
+                <td>อธิบายหลักไฟฟ้าครบถ้วน เชื่อมโยง V=IR/พลังงานได้</td>
+                <td>อธิบายเกือบครบ ขาดรายละเอียดเล็กน้อย</td>
+                <td>เข้าใจพื้นฐาน</td>
+                <td>เข้าใจบางส่วน</td>
+                <td>ไม่เข้าใจหลัก</td>
+              </tr>
+              <tr>
+                <td><b>P</b></td>
+                <td>คำนวณถูกต้อง ออกแบบสมเหตุผล ทดสอบ/ปรับปรุงได้</td>
+                <td>ผิดเล็กน้อย แต่แนวทางถูกต้อง</td>
+                <td>ทำได้บางส่วน</td>
+                <td>ขาดขั้นตอน/ไม่ชัด</td>
+                <td>ไม่ถูกต้อง</td>
+              </tr>
+              <tr>
+                <td><b>A</b></td>
+                <td>ทำงานร่วมดีมาก รับผิดชอบสูง ซื่อสัตย์ต่อข้อมูล</td>
+                <td>ทำงานร่วมดี</td>
+                <td>ปานกลาง</td>
+                <td>มีปัญหา ต้องเตือน</td>
+                <td>ไม่ร่วมมือ</td>
+              </tr>
+            </tbody>
+          </table>
+        </details>
+
+        <details>
+          <summary>🔷 STEM 2 : กล้องดูดาวอย่างง่าย <span class="tag">หน่วย 7–8</span></summary>
+          <table style="margin-top:10px">
+            <thead>
+              <tr>
+                <th style="width:110px">ด้าน</th>
+                <th>Excellent</th>
+                <th>Very Good</th>
+                <th>Good</th>
+                <th>Fair</th>
+                <th>Poor</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><b>K</b></td>
+                <td>เข้าใจการเกิดภาพ/การรวมแสงครบ เชื่อมโยงการสังเกตท้องฟ้าได้</td>
+                <td>เข้าใจเกือบครบ</td>
+                <td>พื้นฐาน</td>
+                <td>บางส่วน</td>
+                <td>ไม่เข้าใจ</td>
+              </tr>
+              <tr>
+                <td><b>P</b></td>
+                <td>วาดแผนภาพถูกต้อง สร้างต้นแบบได้ตรงตามแบบ ทดสอบ/ปรับปรุงได้</td>
+                <td>ผิดเล็กน้อย</td>
+                <td>บางส่วน</td>
+                <td>สับสน</td>
+                <td>ไม่ถูกต้อง</td>
+              </tr>
+              <tr>
+                <td><b>A</b></td>
+                <td>ใฝ่รู้สูง มีวินัย ทำงานร่วมดี</td>
+                <td>ดี</td>
+                <td>ปกติ</td>
+                <td>ต้องเตือน</td>
+                <td>ไม่ตั้งใจ</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="note warn" style="margin-top:10px">
+            <b>หมายเหตุความสอดคล้องเวลา/คะแนน:</b> STEM Integrated Project มีเวลาเรียน 6 ชั่วโมงรวมในรายวิชา
+            และให้ <b>นับคะแนนแบบบูรณาการ</b> กับหน่วยเดิม (เช่น หน่วย 5/7/8 ตามกิจกรรม) เพื่อไม่เพิ่มคะแนนรวม
+          </div>
+        </details>
+      </section>
+
+      <div class="hr"></div>
+
+      <!-- 7.11 -->
+      <section id="sec-711">
+        <h2>7.11 แบบประเมินใบงาน (มาตรฐานเดียวทั้งรายวิชา) <span class="pill">Worksheet</span></h2>
+        <table>
+          <thead><tr><th>รายการ</th><th style="width:160px">คะแนน</th></tr></thead>
+          <tbody>
+            <tr><td>ความถูกต้อง</td><td>4</td></tr>
+            <tr><td>ขั้นตอน/เหตุผล</td><td>3</td></tr>
+            <tr><td>ความเรียบร้อย</td><td>2</td></tr>
+            <tr><td>ส่งตรงเวลา</td><td>1</td></tr>
+            <tr><td><b>รวม</b></td><td><b>10</b></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="hr"></div>
+
+      <!-- 7.12 -->
+      <section id="sec-712">
+        <h2>7.12 ความสอดคล้อง K–P–A รายหน่วย <span class="pill">Alignment</span></h2>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:180px">หน่วย</th>
+              <th>K (ความรู้)</th>
+              <th>P (ทักษะ)</th>
+              <th>A (คุณลักษณะ)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>หน่วย 5 ไฟฟ้า</b></td>
+              <td>กฎของโอห์ม/พลังงานไฟฟ้า</td>
+              <td>คำนวณค่าไฟ/วิเคราะห์สถานการณ์จริง</td>
+              <td>ใช้ไฟฟ้าอย่างปลอดภัยและประหยัด</td>
+            </tr>
+            <tr>
+              <td><b>หน่วย 6 คลื่น</b></td>
+              <td>ความหมาย/ส่วนประกอบของคลื่น</td>
+              <td>อ่านกราฟ/คำนวณ v=fλ/สรุปสเปกตรัม</td>
+              <td>ใฝ่เรียนรู้ ใช้เทคโนโลยีอย่างมีวิจารณญาณ</td>
+            </tr>
+            <tr>
+              <td><b>หน่วย 7 แสง</b></td>
+              <td>หลักเลนส์/การเกิดภาพ</td>
+              <td>วาดแผนภาพรังสี/วิเคราะห์ลักษณะภาพ</td>
+              <td>ดูแลสายตา มีวินัยในการใช้สื่อ</td>
+            </tr>
+            <tr>
+              <td><b>หน่วย 8 อวกาศ</b></td>
+              <td>แนวคิดดาราศาสตร์/เทคโนโลยีอวกาศ</td>
+              <td>วิเคราะห์แบบจำลองฤดูกาล/กรณีศึกษา GPS</td>
+              <td>ใช้เหตุผลทางวิทยาศาสตร์มากกว่าความเชื่อ</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <div class="hr"></div>
+
+      <section id="sec-sum">
+        <h2>สรุปความสอดคล้องขององค์ประกอบที่ 7 <span class="pill">Consistency Check</span></h2>
+        <div class="note">
+          ✅ เวลาเรียนทั้งรายวิชา = <b>60 ชั่วโมง</b><br/>
+          ✅ หน่วยที่ 8 = <b>9 ชั่วโมง</b> (8.1 = 5 ชม. / 8.2 = 4 ชม.)<br/>
+          ✅ STEM Integrated Project = <b>6 ชั่วโมง</b> อยู่ในโครงสร้าง 60 ชั่วโมง<br/>
+          ✅ คะแนนรวมรายวิชา = <b>100 คะแนน</b> และ <b>ไม่เพิ่มคะแนนรวม</b> จาก STEM (บูรณาการในหน่วยเดิม)<br/>
+          ✅ แก้ชื่อโรงเรียนเป็น “<b>โรงเรียนพระปริยัติธรรมแผนกสามัญศึกษา เขต 1</b>” ทั้งหมด
+        </div>
+      </section>
+    </section>
+
+    <!-- RIGHT TOC -->
+    <aside class="card toc">
+      <h2>สารบัญ <span class="pill">TOC</span></h2>
+      <a href="#sec-71">7.1 แนวคิดการประเมินผล</a>
+      <a href="#sec-72">7.2 โครงสร้างคะแนนรวม 100</a>
+      <a href="#sec-73">7.3 คะแนนระหว่างเรียน 70</a>
+      <a href="#sec-74">7.4 สอบปลายภาค 20</a>
+      <a href="#sec-75">7.5 คุณลักษณะ 10</a>
+      <a href="#sec-76">7.6 เกณฑ์ระดับผลการเรียน</a>
+      <a href="#sec-779">7.7–7.9 รูบริก K–P–A</a>
+      <a href="#sec-710">7.10 รูบริก STEM</a>
+      <a href="#sec-711">7.11 แบบประเมินใบงาน</a>
+      <a href="#sec-712">7.12 ความสอดคล้อง K–P–A</a>
+      <a href="#sec-sum">สรุปความสอดคล้อง</a>
+      <a href="#top">กลับขึ้นบนสุด</a>
+
+      <div class="hr"></div>
+
+      <div class="note">
+        <b>ทิปใช้งานเร็ว:</b><br/>
+        • พิมพ์เอกสารนี้เป็น PDF แนบรายงานได้ทันที<br/>
+        • ตารางคะแนน “70–20–10” ชัดเจน ตรวจง่าย<br/>
+        • รูบริก K–P–A + รูบริก STEM อยู่ในหน้าเดียว
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    เอกสารหน้านี้จัดทำเพื่อใช้แนบ “องค์ประกอบที่ 7 แบบและเกณฑ์การประเมิน” รายวิชา ว23102 วิทยาศาสตร์
+    โรงเรียนพระปริยัติธรรมแผนกสามัญศึกษา เขต 1 (ภาคเรียนที่ 2/2568) โดยยึดโครงสร้างเวลา 60 ชั่วโมง/ภาคเรียน และคะแนนรวม 100 คะแนน
+  </footer>
+</body>
+</html>
